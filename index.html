@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <title>My Portfolio</title>
+</head>
+
+<body class="light-mode">
+
+  <!-- NAV -->
+  <nav>
+    <h1>SC</h1>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+          <i class="fas fa-moon"></i>
+        </button></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h2>Hi, I'm <span class="gradient-text">chandy Srin</span></h2>
+        <p class="hero-subtitle">A passionate Gen Z Full-Stack Developer specializing in modern front-end & back-end
+          solutions</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="scrollToSection('projects')">Explore Projects <span>→</span></button>
+          <button class="btn btn-primary">Download CV <span>↓</span></button>
+        </div>
+        <div class="social-icons">
+          <a href="https://github.com/" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/chandy-srin-b1b93b3a0/" class="social-link" title="LinkedIn"><i
+              class="fab fa-linkedin"></i></a>
+          <a href="mailto:chandy.srin@student.passerellesnumeriques.org" class="social-link" title="Email"><i
+              class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="profile-photo">
+          <img src="images/profile.jpg" alt="Profile Photo">
+        </div>
+        <div class="decorative-element element-1"></div>
+        <div class="decorative-element element-2"></div>
+        <div class="decorative-element element-3"></div>
+        <div class="decorative-element element-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-content">
+      <div class="about-header">
+        <h2>About Me</h2>
+        <p class="about-subtitle">Get to know the person behind the code</p>
+      </div>
+
+      <div class="about-content">
+        <div class="about-image">
+          <img src="images/about.png" alt="Your Photo">
+        </div>
+
+        <div class="about-text">
+          <h3>My Journey in Tech</h3>
+          <p>
+            As a young woman in tech, I've always been passionate about breaking barriers and creating innovative
+            solutions. My journey started during high school when I wrote my first line of code and fell in love with
+            the endless possibilities of programming.
+          </p>
+
+          <p>
+            At Passerelles Numériques Cambodia, I discovered my true calling in web development. The combination of
+            creativity and logic, the ability to bring ideas to life through code, and the opportunity to solve
+            real-world problems drives my passion every day.
+          </p>
+
+          <p>
+            Today, I specialize in modern web technologies and am committed to creating inclusive, accessible, and
+            beautiful digital experiences that make a difference.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-content">
+      <h2>Teachnical Skills</h2>
+      <div class="skills-grid">
+
+        <!-- Front-End Skills -->
+        <div class="skill-category">
+          <div class="skill-icon" style="background: linear-gradient(135deg, #5b5bff, #3b3bff);">
+            <i class="fas fa-globe"></i>
+          </div>
+          <h3>Front-End</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Vue.js</span>
+            <span class="skill-tag">HTML5</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Tailwind CSS</span>
+          </div>
+        </div>
+
+        <!-- Back-End Skills -->
+        <div class="skill-category">
+          <div class="skill-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+            <i class="fas fa-database"></i>
+          </div>
+          <h3>Back-End</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Laravel</span>
+            <span class="skill-tag">PHP</span>
+            <span class="skill-tag">MySQL</span>
+          </div>
+        </div>
+
+        <!-- Tools & Platforms -->
+        <div class="skill-category">
+          <div class="skill-icon" style="background: linear-gradient(135deg, #a855f7, #9333ea);">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3>Tools & Platforms</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">WordPress</span>
+            <span class="skill-tag">Git/GitHub</span>
+            <span class="skill-tag">VS Code</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">Jira</span>
+            <span class="skill-tag">AI Tools</span>
+            <span class="skill-tag">Vercel</span>
+          </div>
+        </div>
+
+        <!-- Design Skills -->
+        <div class="skill-category">
+          <div class="skill-icon" style="background: linear-gradient(135deg, #ec4899, #db2777);">
+            <i class="fas fa-palette"></i>
+          </div>
+          <h3>Design</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">UI/UX Design</span>
+            <span class="skill-tag">Responsive Design</span>
+            <span class="skill-tag">Prototyping</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  </section>
+
+  <!-- SOFT SKILLS -->
+  <section id="soft-skills">
+    <div class="section-content">
+      <h2>Soft Skills</h2>
+      <p class="section-subtitle">Personal strengths that enhance my technical abilities</p>
+
+      <div class="soft-skills-grid">
+
+        <div class="soft-skill-card">
+          <div class="soft-skill-icon"><i class="fas fa-comments"></i></div>
+          <h3>Communication</h3>
+          <p>Clear and effective communication with both technical and non-technical stakeholders.</p>
+        </div>
+
+        <div class="soft-skill-card">
+          <div class="soft-skill-icon"><i class="fas fa-users"></i></div>
+          <h3>Teamwork</h3>
+          <p>Collaborating efficiently in team environments to achieve shared goals.</p>
+        </div>
+
+        <div class="soft-skill-card">
+          <div class="soft-skill-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>Adaptability</h3>
+          <p>Quickly adjusting to new tools, environments, and project requirements.</p>
+        </div>
+
+        <div class="soft-skill-card">
+          <div class="soft-skill-icon"><i class="fas fa-lightbulb"></i></div>
+          <h3>Creativity</h3>
+          <p>Designing innovative solutions that improve user experience and usability.</p>
+        </div>
+
+        <div class="soft-skill-card">
+          <div class="soft-skill-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <h3>Leadership</h3>
+          <p>Taking initiative and guiding teams toward successful outcomes.</p>
+        </div>
+
+        <div class="soft-skill-card">
+          <div class="soft-skill-icon"><i class="fas fa-clock"></i></div>
+          <h3>Time Management</h3>
+          <p>Prioritizing tasks effectively to consistently meet deadlines.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-content">
+      <h2>Projects</h2>
+
+      <div class="projects">
+
+        <!-- PROJECT 1 -->
+        <article class="project">
+          <img src="images/handmade.png" alt="Khmer Handmade Website" loading="lazy">
+
+          <div class="project-content">
+            <h3>🌐 Khmer Handmade</h3>
+            <p>
+              An e-commerce platform showcasing Khmer handmade products with smooth UI animations,
+              responsive design, and a secure checkout experience.
+            </p>
+
+            <div class="project-links">
+              <a href="https://wed-desgin-project.vercel.app/" target="_blank" class="btn" rel="noopener">
+                Live Demo
+              </a>
+              <a href="https://github.com/wed-desgin-project" target="_blank" class="btn-outline" rel="noopener">
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="project">
+          <img src="images/tictaetoe.png" alt="Tic Tac Toe Game" loading="lazy">
+
+          <div class="project-content">
+            <h3>🎮 Tic-Tac-Toe Game</h3>
+            <p>
+              A fun and interactive Tic-Tac-Toe game built with JavaScript,
+              featuring clean logic and a mobile-first responsive design.
+            </p>
+
+            <div class="project-links">
+              <a href="https://wed-desgin-project.vercel.app/" target="_blank" class="btn" rel="noopener">
+                Live Demo
+              </a>
+              <a href="https://github.com/wed-desgin-project" target="_blank" class="btn-outline" rel="noopener">
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="project">
+          <img src="images/inventory.png" alt="Inventory Management System" loading="lazy">
+
+          <div class="project-content">
+            <h3>📦 Inventory Management</h3>
+            <p>
+              A full-stack inventory system with features like product tracking,
+              search, filtering, and stock management for small businesses.
+            </p>
+
+            <div class="project-links">
+              <a href="https://inventory-projectjavascript.netlify.app/" target="_blank" class="btn" rel="noopener">
+                Live Demo
+              </a>
+              <a href="https://github.com/wed-desgin-project" target="_blank" class="btn-outline" rel="noopener">
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 4 -->
+        <article class="project">
+          <img src="images/flower-shop-preview.svg" alt="Flower Shop Landing Page" loading="lazy">
+
+          <div class="project-content">
+            <h3>Flower Shop Landing Page</h3>
+            <p>
+              A clean floral storefront homepage with elegant branding, simple navigation,
+              and strong call-to-action sections for browsing featured flower collections.
+            </p>
+
+            <div class="project-links">
+              <a href="https://project-html-git-g9.vercel.app/" target="_blank" class="btn" rel="noopener">
+                Live Demo
+              </a>
+              <a href="https://project-html-git-g9.vercel.app/pages/productPage.html" target="_blank" class="btn-outline" rel="noopener">
+                Product Page
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-content">
+      <h2>Contact Me</h2>
+      <div class="contact">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <p class="contact-kicker">Let's Build Something Together</p>
+            <h3>Reach out anytime by email or Telegram.</h3>
+            <p>
+              Whether you have a project idea, internship opportunity, or collaboration in mind,
+              I'd love to hear from you. Choose the platform that feels easiest for you.
+            </p>
+          </div>
+
+          <div class="contact-methods">
+            <a href="mailto:chandy.srin@student.passerellesnumeriques.org" class="contact-card">
+              <div class="contact-icon email-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">Email</span>
+                <strong>chandy.srin@student.passerellesnumeriques.org</strong>
+                <span class="contact-action">Send an email</span>
+              </div>
+            </a>
+
+            <a href="https://t.me/yourtelegramusername" target="_blank" rel="noopener" class="contact-card">
+              <div class="contact-icon telegram-icon">
+                <i class="fab fa-telegram-plane"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-label">Telegram</span>
+                <strong>@yourtelegramusername</strong>
+                <span class="contact-action">Chat on Telegram</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Chandy Srin. All rights reserved.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
