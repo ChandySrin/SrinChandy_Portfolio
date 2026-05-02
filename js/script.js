@@ -14,6 +14,48 @@ function toggleTheme() {
   }
 }
 
+// ===== MOBILE MENU TOGGLE =====
+function toggleMenu() {
+  const navUl = document.querySelector('nav ul');
+  const hamburger = document.querySelector('.hamburger');
+
+  navUl.classList.toggle('active');
+  hamburger.classList.toggle('active');
+}
+
+// Close mobile menu when clicking outside or pressing escape
+document.addEventListener('click', (e) => {
+  const navUl = document.querySelector('nav ul');
+  const hamburger = document.querySelector('.hamburger');
+  const navContainer = document.querySelector('.nav-container');
+
+  if (!navContainer.contains(e.target) && navUl.classList.contains('active')) {
+    navUl.classList.remove('active');
+    hamburger.classList.remove('active');
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    const navUl = document.querySelector('nav ul');
+    const hamburger = document.querySelector('.hamburger');
+
+    navUl.classList.remove('active');
+    hamburger.classList.remove('active');
+  }
+});
+
+// Close mobile menu when clicking a link
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    const navUl = document.querySelector('nav ul');
+    const hamburger = document.querySelector('.hamburger');
+
+    navUl.classList.remove('active');
+    hamburger.classList.remove('active');
+  });
+});
+
 // Load saved theme on page load
 window.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem('theme') || 'light';
@@ -46,9 +88,14 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, observerOptions);
 
-// Observe skill and project cards
+// Observe sections and cards for animations
 document.addEventListener('DOMContentLoaded', () => {
-  const cards = document.querySelectorAll('.skill, .project');
+  const sections = document.querySelectorAll('section');
+  sections.forEach(section => {
+    observer.observe(section);
+  });
+
+  const cards = document.querySelectorAll('.skill-category, .project, .soft-skill-card');
   cards.forEach(card => {
     card.style.opacity = '0';
     card.style.transform = 'translateY(20px)';
@@ -61,6 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
 window.addEventListener('scroll', () => {
   const sections = document.querySelectorAll('section');
   const navLinks = document.querySelectorAll('nav a');
+  const backToTopBtn = document.getElementById('back-to-top');
 
   let current = '';
   sections.forEach(section => {
@@ -76,7 +124,22 @@ window.addEventListener('scroll', () => {
       link.style.color = '#7c3aed';
     }
   });
+
+  // Show/hide back to top button
+  if (window.pageYOffset > 300) {
+    backToTopBtn.classList.add('show');
+  } else {
+    backToTopBtn.classList.remove('show');
+  }
 });
+
+// ===== SCROLL TO TOP =====
+function scrollToTop() {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
 
 // ===== MOUSE FOLLOW EFFECT ON PROFILE PHOTO =====
 const profilePhoto = document.querySelector('.profile-photo');
@@ -84,14 +147,14 @@ if (profilePhoto) {
   document.addEventListener('mousemove', (e) => {
     const decorativeElements = document.querySelectorAll('.decorative-element');
     const { clientX, clientY } = e;
-    const { left, top } = profilePhoto.getBoundingClientRect();
+    const { left, top, width, height } = profilePhoto.getBoundingClientRect();
 
-    const xPercent = (clientX - left) / profilePhoto.offsetWidth;
-    const yPercent = (clientY - top) / profilePhoto.offsetHeight;
+    const xPercent = (clientX - left - width / 2) / (width / 2);
+    const yPercent = (clientY - top - height / 2) / (height / 2);
 
     decorativeElements.forEach((el, index) => {
-      const moveX = (xPercent - 0.5) * 20 * (index + 1);
-      const moveY = (yPercent - 0.5) * 20 * (index + 1);
+      const moveX = xPercent * 15 * (index + 1);
+      const moveY = yPercent * 15 * (index + 1);
       el.style.transform = `translate(${moveX}px, ${moveY}px)`;
     });
   });

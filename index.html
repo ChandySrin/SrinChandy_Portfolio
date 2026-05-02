@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <title>My Portfolio</title>
+  <title>Srin Chandy</title>
 </head>
 
 <body class="light-mode">
@@ -14,16 +14,23 @@
   <!-- NAV -->
   <nav>
     <h1>SC</h1>
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
-          <i class="fas fa-moon"></i>
-        </button></li>
-    </ul>
+    <div class="nav-container">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">
+            <i class="fas fa-moon"></i>
+          </button></li>
+      </ul>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </nav>
 
   <!-- HERO -->
@@ -41,6 +48,7 @@
           <a href="https://github.com/" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
           <a href="https://www.linkedin.com/in/chandy-srin-b1b93b3a0/" class="social-link" title="LinkedIn"><i
               class="fab fa-linkedin"></i></a>
+          <a href="https://t.me/dyysme" class="social-link" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
           <a href="mailto:chandy.srin@student.passerellesnumeriques.org" class="social-link" title="Email"><i
               class="fas fa-envelope"></i></a>
         </div>
@@ -96,7 +104,7 @@
   <!-- SKILLS -->
   <section id="skills">
     <div class="section-content">
-      <h2>Teachnical Skills</h2>
+      <h2>Technical Skills</h2>
       <div class="skills-grid">
 
         <!-- Front-End Skills -->
@@ -159,7 +167,6 @@
 
       </div>
     </div>
-  </section>
   </section>
 
   <!-- SOFT SKILLS -->
@@ -305,6 +312,27 @@
           </div>
         </article>
 
+        <!-- PROJECT 5 -->
+        <article class="project">
+          <img src="images/alumni.png" alt="Alumni Media Platform" loading="lazy">
+
+          <div class="project-content">
+            <h3>👥 Alumni Media Platform</h3>
+            <p>
+              A platform connecting PNC students and alumni using Laravel and Vue.js, featuring posts, comments, and user interactions for career guidance. Developed with a responsive interface in an Agile team environment.
+            </p>
+
+            <div class="project-links">
+              <a href="#" target="_blank" class="btn" rel="noopener">
+                Live Demo
+              </a>
+              <a href="#" target="_blank" class="btn-outline" rel="noopener">
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -325,7 +353,7 @@
           </div>
 
           <div class="contact-methods">
-            <a href="mailto:chandy.srin@student.passerellesnumeriques.org" class="contact-card">
+            <a href="mailto:chandy.srin@student.passerellesnumeriques.org" target="_blank" rel="noopener" class="contact-card">
               <div class="contact-icon email-icon">
                 <i class="fas fa-envelope"></i>
               </div>
@@ -336,13 +364,13 @@
               </div>
             </a>
 
-            <a href="https://t.me/yourtelegramusername" target="_blank" rel="noopener" class="contact-card">
+            <a href="https://t.me/dyysme" target="_blank" rel="noopener" class="contact-card">
               <div class="contact-icon telegram-icon">
                 <i class="fab fa-telegram-plane"></i>
               </div>
               <div class="contact-details">
                 <span class="contact-label">Telegram</span>
-                <strong>@yourtelegramusername</strong>
+                <strong>@dyysme</strong>
                 <span class="contact-action">Chat on Telegram</span>
               </div>
             </a>
@@ -356,6 +384,11 @@
   <footer>
     <p>© 2026 Chandy Srin. All rights reserved.</p>
   </footer>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" onclick="scrollToTop()" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
 
   <script src="js/script.js"></script>
 </body>
