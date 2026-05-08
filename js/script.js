@@ -1,199 +1,190 @@
-// ===== THEME TOGGLE =====
 function toggleTheme() {
   const body = document.body;
-  const themeToggle = document.querySelector('.theme-toggle');
+  const themeToggle = document.querySelector(".theme-toggle");
 
-  body.classList.toggle('dark-mode');
+  body.classList.toggle("dark-mode");
 
-  if (body.classList.contains('dark-mode')) {
+  if (body.classList.contains("dark-mode")) {
     themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-    localStorage.setItem('theme', 'dark');
+    localStorage.setItem("theme", "dark");
   } else {
     themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-    localStorage.setItem('theme', 'light');
+    localStorage.setItem("theme", "light");
   }
 }
 
-// ===== MOBILE MENU TOGGLE =====
 function toggleMenu() {
-  const navUl = document.querySelector('nav ul');
-  const hamburger = document.querySelector('.hamburger');
-
-  navUl.classList.toggle('active');
-  hamburger.classList.toggle('active');
+  document.querySelector("nav ul").classList.toggle("active");
+  document.querySelector(".hamburger").classList.toggle("active");
 }
 
-// Close mobile menu when clicking outside or pressing escape
-document.addEventListener('click', (e) => {
-  const navUl = document.querySelector('nav ul');
-  const hamburger = document.querySelector('.hamburger');
-  const navContainer = document.querySelector('.nav-container');
-
-  if (!navContainer.contains(e.target) && navUl.classList.contains('active')) {
-    navUl.classList.remove('active');
-    hamburger.classList.remove('active');
-  }
-});
-
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    const navUl = document.querySelector('nav ul');
-    const hamburger = document.querySelector('.hamburger');
-
-    navUl.classList.remove('active');
-    hamburger.classList.remove('active');
-  }
-});
-
-// Close mobile menu when clicking a link
-document.querySelectorAll('nav a').forEach(link => {
-  link.addEventListener('click', () => {
-    const navUl = document.querySelector('nav ul');
-    const hamburger = document.querySelector('.hamburger');
-
-    navUl.classList.remove('active');
-    hamburger.classList.remove('active');
-  });
-});
-
-// Load saved theme on page load
-window.addEventListener('DOMContentLoaded', () => {
-  const savedTheme = localStorage.getItem('theme') || 'light';
-  if (savedTheme === 'dark') {
-    document.body.classList.add('dark-mode');
-    document.querySelector('.theme-toggle').innerHTML = '<i class="fas fa-sun"></i>';
-  }
-});
-
-// ===== SMOOTH SCROLL =====
 function scrollToSection(id) {
   const element = document.getElementById(id);
   if (element) {
-    element.scrollIntoView({ behavior: 'smooth' });
+    element.scrollIntoView({ behavior: "smooth" });
   }
 }
 
-// ===== SCROLL ANIMATIONS =====
-const observerOptions = {
-  threshold: 0.1,
-  rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
-    }
-  });
-}, observerOptions);
-
-// Observe sections and cards for animations
-document.addEventListener('DOMContentLoaded', () => {
-  const sections = document.querySelectorAll('section');
-  sections.forEach(section => {
-    observer.observe(section);
-  });
-
-  const cards = document.querySelectorAll('.skill-category, .project, .soft-skill-card');
-  cards.forEach(card => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(20px)';
-    card.style.transition = 'all 0.6s ease';
-    observer.observe(card);
-  });
-});
-
-// ===== ACTIVE LINK HIGHLIGHTING =====
-window.addEventListener('scroll', () => {
-  const sections = document.querySelectorAll('section');
-  const navLinks = document.querySelectorAll('nav a');
-  const backToTopBtn = document.getElementById('back-to-top');
-
-  let current = '';
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop;
-    if (pageYOffset >= sectionTop - 200) {
-      current = section.getAttribute('id');
-    }
-  });
-
-  navLinks.forEach(link => {
-    link.style.color = '';
-    if (link.getAttribute('href') === `#${current}`) {
-      link.style.color = '#7c3aed';
-    }
-  });
-
-  // Show/hide back to top button
-  if (window.pageYOffset > 300) {
-    backToTopBtn.classList.add('show');
-  } else {
-    backToTopBtn.classList.remove('show');
-  }
-});
-
-// ===== SCROLL TO TOP =====
 function scrollToTop() {
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// ===== MOUSE FOLLOW EFFECT ON PROFILE PHOTO =====
-const profilePhoto = document.querySelector('.profile-photo');
-if (profilePhoto) {
-  document.addEventListener('mousemove', (e) => {
-    const decorativeElements = document.querySelectorAll('.decorative-element');
-    const { clientX, clientY } = e;
-    const { left, top, width, height } = profilePhoto.getBoundingClientRect();
+let currentLanguage = localStorage.getItem("language") || "en";
 
-    const xPercent = (clientX - left - width / 2) / (width / 2);
-    const yPercent = (clientY - top - height / 2) / (height / 2);
+function applyLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang = language === "km" ? "km" : "en";
 
-    decorativeElements.forEach((el, index) => {
-      const moveX = xPercent * 15 * (index + 1);
-      const moveY = yPercent * 15 * (index + 1);
-      el.style.transform = `translate(${moveX}px, ${moveY}px)`;
+  document.querySelectorAll("[data-en][data-km]").forEach((element) => {
+    element.textContent = element.dataset[language];
+  });
+
+  document.querySelectorAll("[data-placeholder-en][data-placeholder-km]").forEach((element) => {
+    element.placeholder = element.dataset[`placeholder${language === "km" ? "Km" : "En"}`];
+  });
+
+  const languageToggle = document.querySelector(".language-toggle");
+  if (languageToggle) {
+    languageToggle.textContent = language === "en" ? "ភាសាខ្មែរ" : "English";
+  }
+
+  localStorage.setItem("language", language);
+}
+
+function toggleLanguage() {
+  applyLanguage(currentLanguage === "en" ? "km" : "en");
+}
+
+function sendContactMessage(event) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const note = form.querySelector(".form-note");
+  const formData = new FormData(form);
+  const rawName = formData.get("name").trim();
+  const rawEmail = formData.get("email").trim();
+  const rawMessage = formData.get("message").trim();
+  const name = encodeURIComponent(rawName);
+  const email = encodeURIComponent(rawEmail);
+  const message = encodeURIComponent(rawMessage);
+  const subject = encodeURIComponent(`Portfolio message from ${rawName}`);
+  const body = `Name: ${name}%0AEmail: ${email}%0A%0A${message}`;
+
+  note.textContent = currentLanguage === "km" ? "កំពុងបើកកម្មវិធីអ៊ីមែលរបស់អ្នក..." : "Opening your email app...";
+  window.location.href = `mailto:chandy.srin@student.passerellesnumeriques.org?subject=${subject}&body=${body}`;
+
+  setTimeout(() => {
+    note.textContent = currentLanguage === "km" ? "អរគុណ។ សាររបស់អ្នករួចរាល់សម្រាប់ផ្ញើ។" : "Thank you. Your message is ready to send.";
+    form.reset();
+  }, 600);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const savedTheme = localStorage.getItem("theme") || "light";
+  const themeToggle = document.querySelector(".theme-toggle");
+  const loader = document.querySelector(".loader");
+
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+    themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+  }
+
+  applyLanguage(currentLanguage);
+
+  setTimeout(() => {
+    loader.classList.add("hide");
+    document.body.classList.remove("loading");
+  }, 1400);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -80px 0px" }
+  );
+
+  document
+    .querySelectorAll("section, .skill-category, .project, .resume-profile, .timeline, .contact-form")
+    .forEach((element) => observer.observe(element));
+
+  document.querySelectorAll("nav a").forEach((link) => {
+    link.addEventListener("click", () => {
+      document.querySelector("nav ul").classList.remove("active");
+      document.querySelector(".hamburger").classList.remove("active");
     });
   });
-}
 
-// ===== BUTTON RIPPLE EFFECT =====
-const buttons = document.querySelectorAll('.btn');
-buttons.forEach(button => {
-  button.addEventListener('click', function(e) {
-    const ripple = document.createElement('span');
-    const rect = this.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height);
-    const x = e.clientX - rect.left - size / 2;
-    const y = e.clientY - rect.top - size / 2;
-
-    ripple.style.width = ripple.style.height = size + 'px';
-    ripple.style.left = x + 'px';
-    ripple.style.top = y + 'px';
-    ripple.classList.add('ripple');
-
-    this.appendChild(ripple);
-    setTimeout(() => ripple.remove(), 600);
-  });
+  initCustomCursor();
 });
 
-// Add ripple CSS dynamically
-const style = document.createElement('style');
-style.textContent = `
-  .btn { position: relative; overflow: hidden; }
-  .ripple {
-    position: absolute;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
-    transform: scale(0);
-    animation: ripple-animation 0.6s ease-out;
-    pointer-events: none;
+function initCustomCursor() {
+  const dot = document.querySelector(".cursor-dot");
+  const outline = document.querySelector(".cursor-outline");
+
+  if (!dot || !outline || window.matchMedia("(max-width: 1024px)").matches) {
+    return;
   }
-  @keyframes ripple-animation {
-    to { transform: scale(4); opacity: 0; }
+
+  window.addEventListener("mousemove", (event) => {
+    dot.style.left = `${event.clientX}px`;
+    dot.style.top = `${event.clientY}px`;
+    outline.style.left = `${event.clientX}px`;
+    outline.style.top = `${event.clientY}px`;
+  });
+
+  document.querySelectorAll("a, button, input, textarea").forEach((element) => {
+    element.addEventListener("mouseenter", () => outline.classList.add("hovering"));
+    element.addEventListener("mouseleave", () => outline.classList.remove("hovering"));
+  });
+}
+
+document.addEventListener("click", (event) => {
+  const nav = document.querySelector(".nav-container");
+  const navList = document.querySelector("nav ul");
+  const hamburger = document.querySelector(".hamburger");
+
+  if (nav && !nav.contains(event.target) && navList.classList.contains("active")) {
+    navList.classList.remove("active");
+    hamburger.classList.remove("active");
   }
-`;
-document.head.appendChild(style);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    document.querySelector("nav ul").classList.remove("active");
+    document.querySelector(".hamburger").classList.remove("active");
+  }
+});
+
+window.addEventListener("scroll", () => {
+  const scrollProgress = document.querySelector(".scroll-progress");
+  const backToTopBtn = document.getElementById("back-to-top");
+  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+
+  scrollProgress.style.width = `${progress}%`;
+
+  if (window.scrollY > 300) {
+    backToTopBtn.classList.add("show");
+  } else {
+    backToTopBtn.classList.remove("show");
+  }
+
+  const sections = document.querySelectorAll("main section");
+  const navLinks = document.querySelectorAll("nav a[href^='#']");
+  let current = "home";
+
+  sections.forEach((section) => {
+    if (window.scrollY >= section.offsetTop - 180) {
+      current = section.id;
+    }
+  });
+
+  navLinks.forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === `#${current}`);
+  });
+});
